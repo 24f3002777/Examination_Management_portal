@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Published results{% endblock %}
+{% block content %}
+<h1>My published results</h1><section class="panel"><table><tr><th>Examination</th><th>Marks</th><th>Feedback</th></tr>
+{% for result in results %}<tr><td>{{ result.exam_title }}</td><td>{{ result.marks }}</td><td>{{ result.remarks or 'No remarks' }}</td></tr>
+{% else %}<tr><td colspan="3">No results have been published yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

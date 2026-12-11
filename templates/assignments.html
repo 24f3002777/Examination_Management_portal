@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Examiner assignments{% endblock %}
+{% block content %}
+<h1>Examiner assignments</h1>
+<section class="panel"><h2>Assign an examiner</h2>
+<form method="post" class="form-grid">
+<label>Examination<select name="exam_id" required><option value="">Choose examination</option>{% for exam in exams %}<option value="{{ exam.id }}">{{ exam.title }}</option>{% endfor %}</select></label>
+<label>Approved examiner<select name="examiner_id" required><option value="">Choose examiner</option>{% for person in examiners %}<option value="{{ person.id }}">{{ person.full_name }}</option>{% endfor %}</select></label>
+<div><button>Assign examiner</button></div></form></section>
+<section class="panel"><h2>Current assignments</h2>
+<table><tr><th>Examination</th><th>Examiner</th><th>Action</th></tr>
+{% for item in assigned %}<tr><td>{{ item.exam_title }}</td><td>{{ item.examiner_name }}</td><td>
+<form method="post" action="{{ url_for('remove_assignment', assignment_id=item.id) }}"><button class="small secondary">Remove</button></form>
+</td></tr>{% else %}<tr><td colspan="3">No assignments have been made.</td></tr>{% endfor %}</table></section>
+{% endblock %}

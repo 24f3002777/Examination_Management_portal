@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Examiners{% endblock %}
+{% block content %}
+<h1>Examiner accounts</h1><section class="panel"><table><tr><th>Name</th><th>Email</th><th>Department</th><th>Approval</th><th>Account</th><th>Action</th></tr>
+{% for person in examiners %}<tr><td>{{ person.full_name }}</td><td>{{ person.email }}</td><td>{{ person.department or '—' }}</td>
+<td>{{ 'Approved' if person.approved else 'Pending' }}</td><td>{{ 'Active' if person.active else 'Inactive' }}</td><td>
+{% if not person.approved %}<form class="inline" method="post" action="{{ url_for('examiner_action', person_id=person.id, action='approve') }}"><button class="small">Approve</button></form>{% endif %}
+{% if person.active %}<form class="inline" method="post" action="{{ url_for('examiner_action', person_id=person.id, action='deactivate') }}"><button class="small secondary">Deactivate</button></form>
+{% else %}<form class="inline" method="post" action="{{ url_for('examiner_action', person_id=person.id, action='activate') }}"><button class="small">Activate</button></form>{% endif %}
+</td></tr>{% else %}<tr><td colspan="6">No examiner accounts.</td></tr>{% endfor %}</table></section>
+{% endblock %}

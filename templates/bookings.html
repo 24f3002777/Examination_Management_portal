@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1><section class="panel"><table><tr><th>Examination</th><th>Date</th><th>Time</th><th>Examiner</th><th>Status</th><th>Action</th></tr>
+{% for item in bookings %}<tr><td>{{ item.exam_title }}</td><td>{{ item.exam_date }}</td><td>{{ item.start_time }}–{{ item.end_time }}</td>
+<td>{{ item.examiner_name }}</td><td>{{ item.status }}</td><td>{% if item.status=='Booked' %}
+<form method="post" action="{{ url_for('cancel_booking', booking_id=item.id) }}"><button class="small secondary">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">You have no bookings yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Evaluate student{% endblock %}
+{% block content %}
+<h1>Evaluation · {{ booking.student_name }}</h1><p class="muted">{{ booking.exam_title }}</p>
+<section class="panel"><form method="post">
+{% for item in criteria %}
+<label>{{ item.criterion }} (maximum {{ item.max_marks }})
+<input type="number" name="mark_{{ item.id }}" min="0" max="{{ item.max_marks }}" step="0.5" required></label>
+{% else %}<p>No rubric has been set for this examination. Ask the administrator to add criteria.</p>{% endfor %}
+<label>Remarks<textarea name="remarks" rows="4"></textarea></label>
+<button {% if not criteria %}disabled{% endif %}>Submit evaluation</button>
+</form></section>
+{% endblock %}

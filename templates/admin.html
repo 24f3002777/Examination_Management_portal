@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Administrator dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow">ADMINISTRATION</p><h1>Good day, {{ session.get('name') }}</h1>
+<p class="muted">A quick view of the examination portal.</p>
+<div class="stat-grid">
+{% for label, number in stats.items() %}<article class="stat"><span>{{ label }}</span><strong>{{ number }}</strong></article>{% endfor %}
+</div>
+<section class="panel"><h2>Examiner requests</h2>
+{% if pending %}
+<table><tr><th>Name</th><th>Email</th><th>Action</th></tr>
+{% for person in pending %}<tr><td>{{ person.full_name }}</td><td>{{ person.email }}</td><td>
+<form class="inline" method="post" action="{{ url_for('examiner_action', person_id=person.id, action='approve') }}"><button class="small">Approve</button></form>
+</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">There are no pending examiner requests.</p>{% endif %}
+</section>
+{% endblock %}

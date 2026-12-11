@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Review results{% endblock %}
+{% block content %}
+<h1>Evaluation review</h1><p class="muted">Publish a submitted evaluation to make it visible to the student.</p>
+<section class="panel"><table><tr><th>Student</th><th>Examination</th><th>Marks</th><th>Remarks</th><th>Visibility</th><th>Action</th></tr>
+{% for result in results %}<tr><td>{{ result.student_name }}</td><td>{{ result.exam_title }}</td><td>{{ result.marks }}</td><td>{{ result.remarks }}</td>
+<td>{{ 'Published' if result.published else 'Waiting' }}</td><td>{% if not result.published %}
+<form method="post" action="{{ url_for('publish_result', evaluation_id=result.id) }}"><button class="small">Publish</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No evaluations have been submitted.</td></tr>{% endfor %}</table></section>
+{% endblock %}

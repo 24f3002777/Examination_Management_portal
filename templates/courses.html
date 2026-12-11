@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1><p class="muted">Create and manage course records.</p>
+<section class="panel"><h2>Add a course</h2><form method="post" class="form-grid">
+<label>Course code<input name="code" required></label><label>Course name<input name="title" required></label>
+<label class="wide">Description<textarea name="description" rows="2"></textarea></label>
+<div><button>Add course</button></div></form></section>
+<section class="panel"><h2>Course list</h2>
+<table><tr><th>Code</th><th>Course</th><th>Status</th><th>Action</th></tr>
+{% for course in courses %}<tr><td>{{ course.code }}</td><td>{{ course.title }}</td><td>{{ course.status }}</td><td>
+<form method="post" action="{{ url_for('course_status', course_id=course.id) }}"><button class="small secondary">Change status</button></form>
+</td></tr>{% else %}<tr><td colspan="4">No courses created.</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Exam Desk{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+    <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">EXAM DESK</a>
+    {% if session.get('user_id') %}
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        {% if session.get('role') == 'Admin' %}
+            <a href="{{ url_for('courses') }}">Courses</a>
+            <a href="{{ url_for('examinations') }}">Exams</a>
+            <a href="{{ url_for('examiners') }}">Examiners</a>
+            <a href="{{ url_for('assignments') }}">Assignments</a>
+            <a href="{{ url_for('all_slots') }}">Slots</a>
+            <a href="{{ url_for('admin_bookings') }}">Bookings</a>
+            <a href="{{ url_for('results_admin') }}">Results</a>
+        {% elif session.get('role') == 'Examiner' %}
+            <a href="{{ url_for('examiner_slots') }}">My slots</a>
+            <a href="{{ url_for('examiner_students') }}">Students</a>
+        {% else %}
+            <a href="{{ url_for('student_exams') }}">Exams</a>
+            <a href="{{ url_for('student_bookings') }}">My bookings</a>
+            <a href="{{ url_for('student_results') }}">Results</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Log out</a>
+    </nav>
+    {% endif %}
+</header>
+<main class="wrap">
+    {% with notices = get_flashed_messages() %}
+      {% if notices %}
+        <div class="messages">
+        {% for notice in notices %}<p>{{ notice }}</p>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<footer>EXAMINATION MANAGEMENT PORTAL</footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Examiner dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow">EXAMINER SPACE</p><h1>Welcome, {{ session.get('name') }}</h1>
+<p class="muted">Your assigned examination activity.</p>
+<div class="stat-grid">
+{% for label, number in stats.items() %}<article class="stat"><span>{{ label }}</span><strong>{{ number }}</strong></article>{% endfor %}
+</div>
+<section class="panel"><h2>Your examinations</h2>
+{% if exams %}<ul class="plain-list">{% for exam in exams %}<li>{{ exam.title }} <span class="tag">{{ exam.status }}</span></li>{% endfor %}</ul>
+{% else %}<p class="muted">No examination slots have been created for you yet.</p>{% endif %}
+</section>
+{% endblock %}

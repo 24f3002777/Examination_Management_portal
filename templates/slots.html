@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Examination slots{% endblock %}
+{% block content %}
+<h1>{{ 'All examination slots' if admin_view else 'My examination slots' }}</h1>
+{% if not admin_view %}
+<section class="panel"><h2>Create a slot</h2><form method="post" class="form-grid">
+<label>Examination<select name="exam_id" required><option value="">Choose examination</option>{% for exam in exams %}<option value="{{ exam.id }}">{{ exam.title }}</option>{% endfor %}</select></label>
+<label>Date<input type="date" name="exam_date" required></label><label>Start time<input type="time" name="start_time" required></label>
+<label>End time<input type="time" name="end_time" required></label><label>Student capacity<input type="number" name="capacity" min="1" required></label>
+<div><button>Create slot</button></div></form></section>
+{% endif %}
+<section class="panel"><table><tr><th>Examination</th><th>Date</th><th>Time</th><th>Examiner</th><th>Seats</th><th>Status</th></tr>
+{% for slot in slots %}<tr><td>{{ slot.exam_title }}</td><td>{{ slot.exam_date }}</td><td>{{ slot.start_time }}–{{ slot.end_time }}</td>
+<td>{{ slot.examiner_name if admin_view else session.get('name') }}</td><td>{{ slot.taken }}/{{ slot.capacity }}</td><td>{{ slot.status }}</td></tr>
+{% else %}<tr><td colspan="6">No slots available.</td></tr>{% endfor %}</table></section>
+{% endblock %}

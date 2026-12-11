@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Examinations{% endblock %}
+{% block content %}
+<h1>Examinations</h1><p class="muted">Set up an examination and its important dates.</p>
+<section class="panel"><h2>Create examination</h2>
+<form method="post" class="form-grid">
+<label>Course<select name="course_id" required><option value="">Choose course</option>{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} — {{ c.title }}</option>{% endfor %}</select></label>
+<label>Examination name<input name="title" required></label>
+<label>Type<select name="exam_type"><option>Viva</option><option>Practical</option><option>Project Demo</option><option>Assessment</option></select></label>
+<label>Duration (minutes)<input type="number" name="duration" min="1" required></label>
+<label>Maximum marks<input type="number" name="max_marks" min="1" required></label>
+<label>Slot creation opens<input type="date" name="slot_start" required></label>
+<label>Slot creation closes<input type="date" name="slot_end" required></label>
+<label>Booking opens<input type="date" name="booking_start" required></label>
+<label>Booking closes<input type="date" name="booking_end" required></label>
+<div><button>Create examination</button></div>
+</form></section>
+<section class="panel"><h2>Examination list</h2>
+<table><tr><th>Examination</th><th>Course</th><th>Dates</th><th>Status</th><th>Rubric</th><th>Update status</th></tr>
+{% for exam in exams %}<tr><td>{{ exam.title }}<small>{{ exam.exam_type }} · {{ exam.max_marks }} marks</small></td><td>{{ exam.course_title }}</td>
+<td><small>Slots: {{ exam.slot_start }} to {{ exam.slot_end }}<br>Booking: {{ exam.booking_start }} to {{ exam.booking_end }}</small></td>
+<td>{{ exam.status }}</td><td><a href="{{ url_for('rubric', exam_id=exam.id) }}">Edit rubric</a></td>
+<td><form method="post" action="{{ url_for('exam_status', exam_id=exam.id) }}"><select name="status">
+{% for state in ['Draft','Slot Creation','Booking Open','Closed','Completed'] %}<option {% if exam.status==state %}selected{% endif %}>{{ state }}</option>{% endfor %}
+</select><button class="small">Save</button></form></td></tr>
+{% else %}<tr><td colspan="6">No examinations created.</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<p class="eyebrow">STUDENT SPACE</p><h1>Hello, {{ session.get('name') }}</h1>
+<p class="muted">Your examination activity at a glance.</p>
+<div class="stat-grid">
+{% for label, number in stats.items() %}<article class="stat"><span>{{ label }}</span><strong>{{ number }}</strong></article>{% endfor %}
+</div>
+<section class="panel"><h2>Next step</h2><p>Browse examinations to find a suitable slot, then check your bookings and published results here.</p><a class="button-link" href="{{ url_for('student_exams') }}">Browse examinations</a></section>
+{% endblock %}

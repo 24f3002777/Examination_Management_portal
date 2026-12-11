@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Booked students{% endblock %}
+{% block content %}
+<h1>Students assigned to you</h1><section class="panel"><table><tr><th>Student</th><th>Email</th><th>Examination</th><th>Slot</th><th>Evaluation</th></tr>
+{% for person in students %}<tr><td>{{ person.student_name }}</td><td>{{ person.email }}</td><td>{{ person.exam_title }}</td>
+<td>{{ person.exam_date }} · {{ person.start_time }}</td><td>{% if person.evaluation_id %}Submitted{% else %}<a href="{{ url_for('evaluate', booking_id=person.booking_id) }}">Evaluate</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No students are currently booked.</td></tr>{% endfor %}</table></section>
+{% endblock %}
